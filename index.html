@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BXH Vua Vịt - Những Con Ngỗng Nổi Loạn</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF3DC 55%, #FCE3BC 100%);
+      color: #2C1B0E;
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #FF944D 0%, #F45B69 100%);
+      border: 3.5px solid #4A2C18;
+      border-radius: 24px;
+      padding: 20px 14px;
+      text-align: center;
+      color: #FFFFFF;
+      box-shadow: 0 7px 0 #4A2C18;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #4A2C18;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #4A2C18;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 5.5vw, 2.15rem);
+      font-weight: 900;
+      text-shadow: 2px 2px 0 #4A2C18;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 3px solid #4A2C18;
+      box-shadow: 0 4px 0 #4A2C18;
+      cursor: pointer;
+      background: #FFD166;
+      color: #4A2C18;
+    }
+
+    .btn.secondary {
+      background: #FFFFFF;
+    }
+
+    .btn.active {
+      background: #EF4444;
+      color: #FFFFFF;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A2C18;
+    }
+
+    .podium {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .podium-card {
+      background: #FFFFFF;
+      border: 3px solid #4A2C18;
+      border-radius: 20px;
+      padding: 12px 6px 14px;
+      text-align: center;
+      box-shadow: 0 5px 0 #4A2C18;
+    }
+
+    .podium-card.p1 {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FDE047 100%);
+      padding-top: 18px;
+    }
+
+    .podium-card.p2 {
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+    }
+
+    .podium-card.p3 {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FDBA74 100%);
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      border: 2.5px solid #4A2C18;
+      background: #FFFDF7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+
+    .podium-card.p1 .avatar {
+      width: 68px;
+      height: 68px;
+      font-size: 2.15rem;
+      background: #1E293B;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid #4A2C18;
+      background: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .p-name {
+      font-weight: 900;
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+
+    .podium-card.p1 .p-name {
+      font-size: 1.15rem;
+    }
+
+    .p-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6B4E3B;
+      margin: 2px 0 6px;
+    }
+
+    .p-pts {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #4A2C18;
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    .controls {
+      background: #FFFFFF;
+      border: 3px solid #4A2C18;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 4px 0 #4A2C18;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #D5BEA8;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 2px solid #4A2C18;
+      background: #FFF6E5;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: #4A2C18;
+    }
+
+    .tab.active {
+      background: #4A2C18;
+      color: #FFFFFF;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 3px solid #4A2C18;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 4px 0 #4A2C18;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card.honor {
+      background: linear-gradient(90deg, #FFFDF7 0%, #FEF3C7 100%);
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 2px solid #4A2C18;
+      background: #F3E5D0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .emoji {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .info {
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .name {
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #4A2C18;
+    }
+
+    .tag.goose { background: #DCFCE7; color: #14532D; }
+    .tag.duck { background: #FEE2E2; color: #7F1D1D; }
+    .tag.neutral { background: #F3E8FF; color: #581C87; }
+
+    .desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6B4E3B;
+      margin-top: 2px;
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .pts {
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: #FEF3C7;
+      border: 2px solid #4A2C18;
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    .vote {
+      background: #EFF6FF;
+      border: 2px solid #4A2C18;
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.74rem;
+      color: #1E40AF;
+      cursor: pointer;
+    }
+
+    .admin-box {
+      display: none;
+      gap: 4px;
+    }
+
+    body.admin .admin-box {
+      display: flex;
+    }
+
+    .mini {
+      padding: 2px 7px;
+      border-radius: 8px;
+      border: 2px solid #4A2C18;
+      font-weight: 900;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .plus { background: #86EFAC; }
+    .minus { background: #FCA5A5; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 27, 14, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFDF8;
+      border: 3.5px solid #4A2C18;
+      border-radius: 22px;
+      padding: 20px 16px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 7px 0 #4A2C18;
+    }
+
+    .wheel-box {
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2.5px dashed #4A2C18;
+      background: #FEF3C7;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #6B4E3B;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">🪿 Làng Những Con Ngỗng Nổi Loạn 🦆</div>
+      <h1>BẢNG XẾP HẠNG VUA VỊT</h1>
+      <p>Nơi vinh danh những bậc thầy thao túng tâm lý &amp; chuyên gia bị vote oan</p>
+    </header>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="openWheel()">🎲 Bốc Vai Trò Nhân Phẩm</button>
+      <button class="btn secondary" id="adminBtn" type="button" onclick="toggleAdmin()">⚙️ Chỉnh Điểm (Admin)</button>
+    </div>
+
+    <section class="podium" id="podium"></section>
+
+    <section class="controls">
+      <input class="search" id="searchInput" type="text" placeholder="🔍 Tìm tên hoặc biệt danh thành viên..." oninput="renderAll()" />
+      <div class="tabs">
+        <button class="tab active" type="button" onclick="setFilter('all', this)">Tất cả (14)</button>
+        <button class="tab" type="button" onclick="setFilter('goose', this)">🪿 Phe Ngỗng</button>
+        <button class="tab" type="button" onclick="setFilter('duck', this)">🔪 Phe Vịt</button>
+        <button class="tab" type="button" onclick="setFilter('neutral', this)">🎭 Trung Lập</button>
+      </div>
+    </section>
+
+    <section class="list" id="list"></section>
+
+    <footer class="footer">
+      Làng Những Con Ngỗng Nổi Loạn • Goose Goose Duck Leaderboard
+    </footer>
+  </div>
+
+  <div class="modal" id="wheelModal" onclick="closeWheel(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 style="font-size:1.25rem; font-weight:900;">🎲 Vòng Quay Nhân Phẩm</h2>
+      <p style="font-size:0.82rem; color:#6B4E3B; font-weight:700; margin-top:4px;">Bấm quay xem ván tới nhân phẩm bạn thế nào!</p>
+      <div class="wheel-box" id="wheelBox">
+        <div style="font-size:2.3rem;">🥚</div>
+        <div style="font-weight:900; margin-top:4px;">Sẵn sàng bốc thẻ!</div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button class="btn" type="button" onclick="spinRole()">Quay Ngay!</button>
+        <button class="btn secondary" type="button" onclick="document.getElementById('wheelModal').classList.remove('show')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const initialMembers = [
+      { id: 1, name: "Zuex", sub: "Thang Nguyen", role: "Vua Vịt Đen Kính Râm", faction: "duck", emoji: "🕶️", points: 2580, votes: 12, quote: "Thao túng cả phòng họp chỉ bằng một câu 'Tin tao'" },
+      { id: 2, name: "Puxingiu", sub: "Phúc Nguyên / Thành viên làng", role: "Thiên Thần Hào Quang", faction: "goose", emoji: "😇", points: 2410, votes: 8, quote: "Gương mặt uy tín nhất làng nhưng đừng để bị lừa" },
+      { id: 3, name: "Babi mao", sub: "Bbabiiii Maooooo...!", role: "Ngỗng Hồng Ôm Thỏ", faction: "goose", emoji: "🎀", points: 2290, votes: 15, quote: "Dễ thương vô tội nhưng sẵn sàng bật mic cãi tới sáng" },
+      { id: 4, name: "Mèo cam", sub: "Lê Hải Vương", role: "Thám Tử Mèo Cam", faction: "goose", emoji: "🐈", points: 2150, votes: 10, quote: "Đánh hơi thấy mùi Vịt từ đầu bản đồ tới cuối bản đồ" },
+      { id: 5, name: "Zanlist", sub: "Văn Lít (zănLils)", role: "Pháp Sư Bóng Tối", faction: "neutral", emoji: "🧙‍♂️", points: 2040, votes: 14, quote: "Im lặng làm nhiệm vụ hoặc âm thầm ăn xác thắng game" },
+      { id: 6, name: "Phềnh@", sub: "Huy Chương", role: "Chim Bồ Câu Lan Tỏa", faction: "neutral", emoji: "🕊️", points: 1890, votes: 19, quote: "Chạy khắp bản đồ chỉ để lây bệnh cho cả làng" },
+      { id: 7, name: "chú phó mê gái !!!", sub: "Huỳnh Mạnh Thiên Phu", role: "Tình Nhân Mê Gái", faction: "neutral", emoji: "💘", points: 1820, votes: 16, quote: "Bỏ mặc nhiệm vụ chỉ để chạy theo bảo vệ crush" },
+      { id: 8, name: "việt miximoi", sub: "Hữu Việt", role: "Đầu Bếp Vịt", faction: "duck", emoji: "👨‍🍳", points: 1760, votes: 11, quote: "Chuyên gia chui cống và đổ thừa cực mượt" },
+      { id: 9, name: "Harly", sub: "Ly Ha", role: "Ngỗng Công Chúa", faction: "goose", emoji: "👑", points: 1710, votes: 7, quote: "Đi tới đâu có bảo kê đi theo tới đó" },
+      { id: 10, name: "nhtxinhtrai", sub: "Nguyễn Hữu Thuận", role: "Vịt Ninja", faction: "duck", emoji: "🥷", points: 1650, votes: 13, quote: "Thoắt ẩn thoắt hiện, tắt đèn là có người nằm xuống" },
+      { id: 11, name: "Ma Túy Đá", sub: "Nguyễn Trung", role: "Kẻ Phá Hoại", faction: "duck", emoji: "💣", points: 1590, votes: 22, quote: "Chưa kịp làm gì đã bị cả làng nghi ngờ đầu tiên" },
+      { id: 12, name: "vinhbiet", sub: "Nguyễn Vĩnh", role: "Ngỗng Hồn Ma", faction: "goose", emoji: "👻", points: 1530, votes: 18, quote: "Vừa bước ra khỏi cửa đã thấy màn hình trắng đen" },
+      { id: 13, name: "Fish", sub: "Quốc Đạt", role: "Chim Dodo Ngơ Ngác", faction: "neutral", emoji: "🐟", points: 1470, votes: 25, quote: "Năn nỉ cả làng vote mình để thắng mà không ai tin" },
+      { id: 14, name: "Tuệ Nghi", sub: "Thành viên làng", role: "Ngỗng Tri Thức", faction: "goose", emoji: "📖", points: 1410, votes: 6, quote: "Ghi nhớ vị trí từng người như máy quay an ninh" }
+    ];
+
+    let members = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("ggd_ngong_noi_loan_14"));
+      members = Array.isArray(saved) && saved.length > 0 ? saved : initialMembers.slice();
+    } catch (e) {
+      members = initialMembers.slice();
+    }
+
+    let filterType = "all";
+
+    function save() {
+      try {
+        localStorage.setItem("ggd_ngong_noi_loan_14", JSON.stringify(members));
+      } catch (e) {}
+    }
+
+    function sortedMembers() {
+      return members.slice().sort(function(a, b) {
+        return b.points - a.points;
+      });
+    }
+
+    function renderPodium() {
+      const s = sortedMembers();
+      if (s.length < 3) return;
+      const t1 = s[0];
+      const t2 = s[1];
+      const t3 = s[2];
+
+      document.getElementById("podium").innerHTML =
+        '<div class="podium-card p2">' +
+          '<div class="avatar">' + t2.emoji + '</div>' +
+          '<div class="rank-tag">TOP 2</div>' +
+          '<div class="p-name">' + t2.name + '</div>' +
+          '<div class="p-role">' + t2.role + '</div>' +
+          '<div class="p-pts">' + t2.points + ' đ</div>' +
+        '</div>' +
+        '<div class="podium-card p1">' +
+          '<div style="font-size:1.5rem; line-height:1; margin-bottom:2px;">👑</div>' +
+          '<div class="avatar">' + t1.emoji + '</div>' +
+          '<div class="rank-tag">TOP 1 VUA VỊT</div>' +
+          '<div class="p-name">' + t1.name + '</div>' +
+          '<div class="p-role">' + t1.role + '</div>' +
+          '<div class="p-pts">⭐ ' + t1.points + ' đ</div>' +
+        '</div>' +
+        '<div class="podium-card p3">' +
+          '<div class="avatar">' + t3.emoji + '</div>' +
+          '<div class="rank-tag">TOP 3</div>' +
+          '<div class="p-name">' + t3.name + '</div>' +
+          '<div class="p-role">' + t3.role + '</div>' +
+          '<div class="p-pts">' + t3.points + ' đ</div>' +
+        '</div>';
+    }
+
+    function renderList() {
+      const s = sortedMembers();
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
+      const filtered = s.filter(function(m) {
+        const matchF = filterType === "all" || m.faction === filterType;
+        const matchQ = !q ||
+          m.name.toLowerCase().indexOf(q) !== -1 ||
+          m.sub.toLowerCase().indexOf(q) !== -1 ||
+          m.role.toLowerCase().indexOf(q) !== -1;
+        return matchF && matchQ;
+      });
+
+      document.getElementById("list").innerHTML = filtered.map(function(m) {
+        const rank = s.findIndex(function(x) { return x.id === m.id; }) + 1;
+        const honor = rank <= 5 ? " honor" : "";
+        const tagText = m.faction === "goose" ? "🪿 Ngỗng" : (m.faction === "duck" ? "🔪 Vịt" : "🎭 Trung Lập");
+
+        return '<div class="card' + honor + '">' +
+          '<div class="left">' +
+            '<div class="num">#' + rank + '</div>' +
+            '<div class="emoji">' + m.emoji + '</div>' +
+            '<div class="info">' +
+              '<div class="name-row">' +
+                '<span class="name">' + m.name + '</span>' +
+                '<span class="tag ' + m.faction + '">' + tagText + '</span>' +
+              '</div>' +
+              '<div class="desc">' + m.role + ' • "' + m.quote + '"</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="right">' +
+            '<div class="pts">' + m.points + ' đ</div>' +
+            '<button class="vote" type="button" onclick="addVote(' + m.id + ')">🗳️ Vote oan (' + m.votes + ')</button>' +
+            '<div class="admin-box">' +
+              '<button class="mini plus" type="button" onclick="addPts(' + m.id + ', 50)">+50</button>' +
+              '<button class="mini minus" type="button" onclick="addPts(' + m.id + ', -50)">-50</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderAll() {
+      renderPodium();
+      renderList();
+    }
+
+    function setFilter(f, btn) {
+      filterType = f;
+      document.querySelectorAll(".tab").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function addVote(id) {
+      const m = members.find(function(x) { return x.id === id; });
+      if (m) {
+        m.votes += 1;
+        save();
+        renderList();
+      }
+    }
+
+    function addPts(id, delta) {
+      const m = members.find(function(x) { return x.id === id; });
+      if (m) {
+        m.points = Math.max(0, m.points + delta);
+        save();
+        renderAll();
+      }
+    }
+
+    function toggleAdmin() {
+      document.body.classList.toggle("admin");
+      const btn = document.getElementById("adminBtn");
+      const isOn = document.body.classList.contains("admin");
+      btn.classList.toggle("active", isOn);
+      btn.textContent = isOn ? "✅ Đang Sửa Điểm" : "⚙️ Chỉnh Điểm (Admin)";
+    }
+
+    const roles = [
+      { emoji: "🔪", name: "Vịt Sát Thủ", desc: "Lẻn sau lưng hạ gục mục tiêu rồi chui cống biến mất!" },
+      { emoji: "🤠", name: "Ngỗng Cảnh Sát", desc: "Có quyền bắn kẻ tình nghi, bắn nhầm Ngỗng là bay màu!" },
+      { emoji: "🦤", name: "Chim Dodo", desc: "Diễn thật khả nghi để cả làng vote treo cổ bạn!" },
+      { emoji: "🕊️", name: "Chim Bồ Câu", desc: "Chạy chạm vào tất cả người chơi để thắng ngay lập tức!" },
+      { emoji: "🕵️", name: "Ngỗng Thám Tử", desc: "Kiểm tra xem một người đã ra tay trong ván này chưa." },
+      { emoji: "💣", name: "Vịt Phá Hoại", desc: "Gài bom truyền tay nhau trong thầm lặng!" }
+    ];
+
+    function openWheel() {
+      document.getElementById("wheelModal").classList.add("show");
+    }
+
+    function closeWheel(e) {
+      if (e.target.id === "wheelModal") {
+        document.getElementById("wheelModal").classList.remove("show");
+      }
+    }
+
+    function spinRole() {
+      const pick = roles[Math.floor(Math.random() * roles.length)];
+      document.getElementById("wheelBox").innerHTML =
+        '<div style="font-size:2.4rem;">' + pick.emoji + '</div>' +
+        '<div style="font-weight:900; font-size:1.15rem; color:#B45309; margin-top:4px;">' + pick.name + '</div>' +
+        '<div style="font-size:0.82rem; font-weight:700; color:#6B4E3B; margin-top:4px;">' + pick.desc + '</div>';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
